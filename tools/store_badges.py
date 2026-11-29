@@ -56,61 +56,61 @@ TEXT = {
         "title": "حمّل التطبيق",
         "agc": "حمّل من AppGallery",
         "play": "قريبًا على Google Play",
-        "telegram": "بوت تيليجرام",
+        "telegram": "بوت مصحفك",
     },
     "az": {
         "title": "Tətbiqi yüklə",
         "agc": "AppGallery-dən yüklə",
         "play": "Google Play-də tezliklə",
-        "telegram": "Telegram botumuz",
+        "telegram": "Mushafuk bot",
     },
     "en": {
         "title": "Get the app",
         "agc": "Download on AppGallery",
         "play": "Coming soon on Google Play",
-        "telegram": "Telegram bot",
+        "telegram": "Mushafuk bot",
     },
     "tr": {
         "title": "Uygulamayı indir",
         "agc": "AppGallery'den indir",
         "play": "Google Play'de yakında",
-        "telegram": "Telegram botumuz",
+        "telegram": "Mushafuk botu",
     },
     "ru": {
         "title": "Скачать приложение",
         "agc": "Скачать в AppGallery",
         "play": "Скоро в Google Play",
-        "telegram": "Telegram-бот",
+        "telegram": "Бот Mushafuk",
     },
     "fr": {
         "title": "Télécharger l'application",
         "agc": "Télécharger sur AppGallery",
         "play": "Bientôt sur Google Play",
-        "telegram": "Bot Telegram",
+        "telegram": "Bot Mushafuk",
     },
     "id": {
         "title": "Unduh aplikasinya",
         "agc": "Unduh di AppGallery",
         "play": "Segera hadir di Google Play",
-        "telegram": "Bot Telegram",
+        "telegram": "Bot Mushafuk",
     },
     "ms": {
         "title": "Muat turun aplikasi",
         "agc": "Muat turun di AppGallery",
         "play": "Akan datang di Google Play",
-        "telegram": "Bot Telegram",
+        "telegram": "Bot Mushafuk",
     },
     "bn": {
         "title": "অ্যাপটি ডাউনলোড করুন",
         "agc": "AppGallery থেকে ডাউনলোড করুন",
         "play": "শীঘ্রই Google Play-তে",
-        "telegram": "টেলিগ্রাম বট",
+        "telegram": "Mushafuk বট",
     },
     "ur": {
         "title": "ایپ ڈاؤن لوڈ کریں",
         "agc": "AppGallery سے ڈاؤن لوڈ کریں",
         "play": "Google Play پر جلد",
-        "telegram": "ٹیلیگرام بوٹ",
+        "telegram": "مصحفک بوٹ",
     },
 }
 
@@ -122,9 +122,9 @@ def telegram_button(lang: str) -> str:
     aria = f"{label}: @Mushafukbot"
     return (
         f'<a class="tg-bot" href="{TG_URL}" target="_blank" rel="noopener noreferrer" '
-        f'aria-label="{aria}">'
+        f'aria-label="{aria}" title="{aria}">'
         f"{TG_ICON}"
-        f'<span>{label}: <span class="tg-handle" dir="ltr">@Mushafukbot</span></span>'
+        f"<span>{label}</span>"
         f"</a>"
     )
 
