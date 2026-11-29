@@ -517,7 +517,7 @@ def build(lang: str, d: dict) -> str:
         f'<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" href="../icon.png" type="image/png">'
         f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         f'<link rel="preload" as="image" href="../home-hero.jpg">'
-        f'<link rel="stylesheet" href="../home.css?v=16">'
+        f'<link rel="stylesheet" href="../home.css?v=17">'
         f'<link rel="canonical" href="https://mushafuk.online/{lang}/">'
         f"{hreflang}</head><body class=\"h\"><header class=\"top\"><div class=\"bar\">"
         f'<div class="row"><a class="logo" href="./" dir="ltr"><img src="../icon.png" alt="" width="46" height="46">'
