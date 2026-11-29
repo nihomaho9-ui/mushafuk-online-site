@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="az">
   <head><script>try{var d=sessionStorage.getItem("qm.turn");if(d){document.documentElement.classList.add("qm-turning");}}catch(e){}</script><style>html.qm-turning{background:#f6f1e4}html.qm-turning body{opacity:0!important}</style>
-    <base href="/"><script>try{var q=JSON.parse(localStorage.getItem("qm.prefs")||"{}");if(!q.ir)q.ir="irab_muyassar";q.tab="ir";localStorage.setItem("qm.prefs",JSON.stringify(q));}catch(e){}</script><title>Quran, səhifə 508 — Muhəmməd surəsi | Mushafuk.online</title><meta name="description" content="Mədinə mushafı, səhifə 508: Muhəmməd surəsi, ayələr 47:12–47:19. Təfsir və tərcümələrlə oxu."><link rel="canonical" href="https://mushafuk.online/az/page/508/"><meta property="og:title" content="Quran, səhifə 508 — Muhəmməd surəsi | Mushafuk.online"><meta property="og:description" content="Mədinə mushafı, səhifə 508: Muhəmməd surəsi, ayələr 47:12–47:19. Təfsir və tərcümələrlə oxu."><meta property="og:url" content="https://mushafuk.online/az/page/508/"><meta property="og:image" content="https://mushafuk.online/icon.png"><script>window.__PAGE=508</script>
+    <base href="/"><script>try{var q=JSON.parse(localStorage.getItem("qm.prefs")||"{}");if(!q.ir)q.ir="irab_muyassar";q.tab="ir";localStorage.setItem("qm.prefs",JSON.stringify(q));}catch(e){}</script><title>Quran, səhifə 508 — Muhəmməd surəsi | Mushafuk.online</title><meta name="description" content="Mədinə mushafı, səhifə 508: Muhəmməd surəsi, ayələr 47:12–47:19. Təfsir və tərcümələrlə oxu."><link rel="canonical" href="https://mushafuk.online/az/page/508/"><meta property="og:title" content="Quran, səhifə 508 — Muhəmməd surəsi | Mushafuk.online"><meta property="og:description" content="Mədinə mushafı, səhifə 508: Muhəmməd surəsi, ayələr 47:12–47:19. Təfsir və tərcümələrlə oxu."><meta property="og:url" content="https://mushafuk.online/az/page/508/"><meta property="og:image" content="https://mushafuk.online/share.jpg"><script>window.__PAGE=508</script>
     <meta charset="UTF-8" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -698,7 +698,7 @@
     </div>
     <header>
       <a href="az/" id="back" aria-label="Geri">‹</a><a class="home-brand" href="az/" aria-label="Mushafuk"><img src="/icon.png" alt="" width="16" height="16"><span>Mushafuk</span></a>
-      <h1 id="sure">سورة الفاتحة</h1>
+      <h1 id="sure">سورة محمد</h1>
       <div class="hdr-acts">
         <button type="button" class="gear" aria-label="Ayarlar" onclick="QM.openSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.1v2.2M12 18.7v2.2M4.9 6.1l1.6 1.4M17.5 16.5l1.6 1.4M3.1 12h2.2M18.7 12h2.2M4.9 17.9l1.6-1.4M17.5 7.5l1.6-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       </div>
@@ -1384,11 +1384,13 @@
       qInput.addEventListener("input", applyFilter);
       window.addEventListener("qm-ui", () => {
         const t = (k) => (window.QM && window.QM.t ? window.QM.t(k) : k);
-        qInput.placeholder = t("Surə və ya ərəbcə söz…");
-        searchBtn.setAttribute("aria-label", t("Axtarış"));
-        document.getElementById("hifz-btn").setAttribute("aria-label", t("Hifz"));
-        document.getElementById("notes-btn").setAttribute("aria-label", t("Qeydlər və əlfəcinlər"));
-        emptyEl.textContent = t("Tapılmadı");
+        if (qInput) qInput.placeholder = t("Surə və ya ərəbcə söz…");
+        if (searchBtn) searchBtn.setAttribute("aria-label", t("Axtarış"));
+        const hifzBtn = document.getElementById("hifz-btn");
+        if (hifzBtn) hifzBtn.setAttribute("aria-label", t("Hifz"));
+        const notesBtn = document.getElementById("notes-btn");
+        if (notesBtn) notesBtn.setAttribute("aria-label", t("Qeydlər və əlfəcinlər"));
+        if (emptyEl) emptyEl.textContent = t("Tapılmadı");
         paintTabs(); if (!snav.hidden && sIdx >= 0) paintNav(); paintJuz(); htabs.children[0].textContent = t("Surələr"); htabs.children[1].textContent = t("Cüzlər");
         for (const btn of rows.children) {
           if (btn.dataset.kind === "j") btn.querySelector("span").textContent = t("Cüz") + " " + btn.dataset.n;
@@ -1459,6 +1461,6 @@
     </script>
     <script>try{localStorage.setItem("qm.lang","az");var p=JSON.parse(localStorage.getItem("qm.prefs")||"{}");if(!p.tr)p.tr="az.musayev";localStorage.setItem("qm.prefs",JSON.stringify(p));}catch(e){}</script>
     <script src="./lib.js?v=43"></script>
-    <script src="./audio.js?v=11"></script>
+    <script src="./audio.js?v=11" defer></script>
   <style>#qtext{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}#qtext p{margin:.35rem 0}#qtext h2{font-size:1rem}#qtext nav.seo-crawl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;margin:1.25rem 0 0;padding:.75rem 0 0;border-top:1px solid rgba(0,0,0,.08);font:600 .95rem/1.4 system-ui,sans-serif}#qtext nav.seo-crawl a{color:#0b6b4f;text-decoration:none}</style><noscript><style>html,body{height:auto!important;overflow:auto!important;display:block!important}#qtext{position:static;width:auto;height:auto;margin:0 auto;padding:1.25rem 1rem 3rem;overflow:visible;clip:auto;max-width:42rem;font:1.2rem/2 Amiri,'Noto Naskh Arabic',serif}</style></noscript><article id="qtext" lang="ar" dir="rtl"><p>إِنَّ ٱللَّهَ يُدْخِلُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ جَنَّـٰتٍ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَـٰرُ ۖ وَٱلَّذِينَ كَفَرُوا۟ يَتَمَتَّعُونَ وَيَأْكُلُونَ كَمَا تَأْكُلُ ٱلْأَنْعَـٰمُ وَٱلنَّارُ مَثْوًى لَّهُمْ ﴿12﴾</p><p>وَكَأَيِّن مِّن قَرْيَةٍ هِىَ أَشَدُّ قُوَّةً مِّن قَرْيَتِكَ ٱلَّتِىٓ أَخْرَجَتْكَ أَهْلَكْنَـٰهُمْ فَلَا نَاصِرَ لَهُمْ ﴿13﴾</p><p>أَفَمَن كَانَ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّهِۦ كَمَن زُيِّنَ لَهُۥ سُوٓءُ عَمَلِهِۦ وَٱتَّبَعُوٓا۟ أَهْوَآءَهُم ﴿14﴾</p><p>مَّثَلُ ٱلْجَنَّةِ ٱلَّتِى وُعِدَ ٱلْمُتَّقُونَ ۖ فِيهَآ أَنْهَـٰرٌ مِّن مَّآءٍ غَيْرِ ءَاسِنٍ وَأَنْهَـٰرٌ مِّن لَّبَنٍ لَّمْ يَتَغَيَّرْ طَعْمُهُۥ وَأَنْهَـٰرٌ مِّنْ خَمْرٍ لَّذَّةٍ لِّلشَّـٰرِبِينَ وَأَنْهَـٰرٌ مِّنْ عَسَلٍ مُّصَفًّى ۖ وَلَهُمْ فِيهَا مِن كُلِّ ٱلثَّمَرَٰتِ وَمَغْفِرَةٌ مِّن رَّبِّهِمْ ۖ كَمَنْ هُوَ خَـٰلِدٌ فِى ٱلنَّارِ وَسُقُوا۟ مَآءً حَمِيمًا فَقَطَّعَ أَمْعَآءَهُمْ ﴿15﴾</p><p>وَمِنْهُم مَّن يَسْتَمِعُ إِلَيْكَ حَتَّىٰٓ إِذَا خَرَجُوا۟ مِنْ عِندِكَ قَالُوا۟ لِلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ مَاذَا قَالَ ءَانِفًا ۚ أُو۟لَـٰٓئِكَ ٱلَّذِينَ طَبَعَ ٱللَّهُ عَلَىٰ قُلُوبِهِمْ وَٱتَّبَعُوٓا۟ أَهْوَآءَهُمْ ﴿16﴾</p><p>وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ ﴿17﴾</p><p>فَهَلْ يَنظُرُونَ إِلَّا ٱلسَّاعَةَ أَن تَأْتِيَهُم بَغْتَةً ۖ فَقَدْ جَآءَ أَشْرَاطُهَا ۚ فَأَنَّىٰ لَهُمْ إِذَا جَآءَتْهُمْ ذِكْرَىٰهُمْ ﴿18﴾</p><p>فَٱعْلَمْ أَنَّهُۥ لَآ إِلَـٰهَ إِلَّا ٱللَّهُ وَٱسْتَغْفِرْ لِذَنۢبِكَ وَلِلْمُؤْمِنِينَ وَٱلْمُؤْمِنَـٰتِ ۗ وَٱللَّهُ يَعْلَمُ مُتَقَلَّبَكُمْ وَمَثْوَىٰكُمْ ﴿19﴾</p><nav class="seo-crawl" aria-label="Erab"><a rel="prev" href="/az/erab/page/507/">‹</a><a class="hub" href="/az/erab/">Erab</a><a rel="next" href="/az/erab/page/509/">›</a></nav></article><script>(function w(i){if(window.QM&&window.QM_PAGE&&window.QM_PAGE(508)){QM.openFull("ir",null,508);return}if(i<200)setTimeout(function(){w(i+1)},100)})(0)</script></body>
 </html>

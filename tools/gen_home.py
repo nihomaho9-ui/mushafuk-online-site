@@ -514,11 +514,13 @@ def build(lang: str, d: dict) -> str:
         f'<meta property="og:image:height" content="630">'
         f'<meta name="twitter:card" content="summary_large_image">'
         f'<meta name="description" content="{esc_attr(d["desc"])}">'
-        f'<link rel="icon" href="../icon.png">'
+        f'<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" href="../icon.png" type="image/png">'
+        f'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+        f'<link rel="preload" as="image" href="../home-hero.jpg">'
         f'<link rel="stylesheet" href="../home.css?v=16">'
         f'<link rel="canonical" href="https://mushafuk.online/{lang}/">'
         f"{hreflang}</head><body class=\"h\"><header class=\"top\"><div class=\"bar\">"
-        f'<div class="row"><a class="logo" href="./" dir="ltr"><img src="../icon.png" alt="">'
+        f'<div class="row"><a class="logo" href="./" dir="ltr"><img src="../icon.png" alt="" width="46" height="46">'
         f'Mushafuk<span>.online</span></a><span class="langs">'
         f'<button type="button" class="lbtn" aria-haspopup="true" aria-expanded="false">'
         f"🌐 {lang.upper()} ▾</button><span class=\"lmenu\">{menu}</span></span></div>"
@@ -532,11 +534,11 @@ def build(lang: str, d: dict) -> str:
         f'<div class="tsh-txt"><h3>Tasheeh</h3><p>{d["tasheeh"]}</p></div>'
         f'<span class="go">{d["arr"]}</span></a></aside>'
         f'{stores_section(lang)}'
-        f'<img class="rehal" src="../home-rehal.webp" alt="Quran"></section>'
+        f'<img class="rehal" src="../home-rehal.webp" alt="Quran" width="720" height="612"></section>'
         f'<main class="cards">{cards}{verses}{books}</main>'
-        f'<footer><img src="../icon.png" alt=""><div class="c" dir="ltr">© 2026 Mushafuk.online</div>'
+        f'<footer><img src="../icon.png" alt="" width="46" height="46"><div class="c" dir="ltr">© 2026 Mushafuk.online</div>'
         f'<div class="l">{foot}</div>{MOSQ}<div class="gb"></div></footer>'
-        f'<script src="../site.js?v=10"></script>\n'
+        f'<script src="../site.js?v=10" defer></script>\n'
         f'<script src="/read-shelf.js?v=3" defer></script></body></html>'
     )
 

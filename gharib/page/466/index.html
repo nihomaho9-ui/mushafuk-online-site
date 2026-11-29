@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ar">
-  <head><script>try{var d=sessionStorage.getItem("qm.turn");if(d){document.documentElement.classList.add("qm-turning");}}catch(e){}</script><style>html.qm-turning{background:#f6f1e4}html.qm-turning body{opacity:0!important}</style><base href="/"><script>try{var q=JSON.parse(localStorage.getItem("qm.prefs")||"{}");var w=new URLSearchParams(location.search).get("wb");if(w==="seraj"||w==="ibnqutaybah")q.wb=w;else if(!q.wb)q.wb="seraj";q.tab="wb";localStorage.setItem("qm.prefs",JSON.stringify(q));}catch(e){}</script><title>الصفحة 466 من المصحف — سورة الزمر | Mushafuk.online</title><meta name="description" content="اقرأ الصفحة 466 من مصحف المدينة: سورة الزمر، الآيات 39:68–39:74. مع التفاسير والترجمات."><link rel="canonical" href="https://mushafuk.online/page/466/"><meta property="og:title" content="الصفحة 466 من المصحف — سورة الزمر | Mushafuk.online"><meta property="og:description" content="اقرأ الصفحة 466 من مصحف المدينة: سورة الزمر، الآيات 39:68–39:74. مع التفاسير والترجمات."><meta property="og:url" content="https://mushafuk.online/page/466/"><meta property="og:image" content="https://mushafuk.online/icon.png"><script>window.__PAGE=466</script>
+  <head><script>try{var d=sessionStorage.getItem("qm.turn");if(d){document.documentElement.classList.add("qm-turning");}}catch(e){}</script><style>html.qm-turning{background:#f6f1e4}html.qm-turning body{opacity:0!important}</style><base href="/"><script>try{var q=JSON.parse(localStorage.getItem("qm.prefs")||"{}");var w=new URLSearchParams(location.search).get("wb");if(w==="seraj"||w==="ibnqutaybah")q.wb=w;else if(!q.wb)q.wb="seraj";q.tab="wb";localStorage.setItem("qm.prefs",JSON.stringify(q));}catch(e){}</script><title>الصفحة 466 من المصحف — سورة الزمر | Mushafuk.online</title><meta name="description" content="اقرأ الصفحة 466 من مصحف المدينة: سورة الزمر، الآيات 39:68–39:74. مع التفاسير والترجمات."><link rel="canonical" href="https://mushafuk.online/page/466/"><meta property="og:title" content="الصفحة 466 من المصحف — سورة الزمر | Mushafuk.online"><meta property="og:description" content="اقرأ الصفحة 466 من مصحف المدينة: سورة الزمر، الآيات 39:68–39:74. مع التفاسير والترجمات."><meta property="og:url" content="https://mushafuk.online/page/466/"><meta property="og:image" content="https://mushafuk.online/share.jpg"><script>window.__PAGE=466</script>
     <meta charset="UTF-8" />
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -697,7 +697,7 @@
     </div>
     <header>
       <a href="./" id="back" aria-label="رجوع">‹</a><a class="home-brand" href="./" aria-label="Mushafuk"><img src="/icon.png" alt="" width="16" height="16"><span>Mushafuk</span></a>
-      <h1 id="sure">سورة الفاتحة</h1>
+      <h1 id="sure">سورة الزمر</h1>
       <div class="hdr-acts">
         <button type="button" class="gear" aria-label="الإعدادات" onclick="QM.openSettings()"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.1v2.2M12 18.7v2.2M4.9 6.1l1.6 1.4M17.5 16.5l1.6 1.4M3.1 12h2.2M18.7 12h2.2M4.9 17.9l1.6-1.4M17.5 7.5l1.6-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       </div>
@@ -1384,11 +1384,13 @@
       qInput.addEventListener("input", applyFilter);
       window.addEventListener("qm-ui", () => {
         const t = (k) => (window.QM && window.QM.t ? window.QM.t(k) : k);
-        qInput.placeholder = t("Surə və ya ərəbcə söz…");
-        searchBtn.setAttribute("aria-label", t("Axtarış"));
-        document.getElementById("hifz-btn").setAttribute("aria-label", t("Hifz"));
-        document.getElementById("notes-btn").setAttribute("aria-label", t("Qeydlər və əlfəcinlər"));
-        emptyEl.textContent = t("Tapılmadı");
+        if (qInput) qInput.placeholder = t("Surə və ya ərəbcə söz…");
+        if (searchBtn) searchBtn.setAttribute("aria-label", t("Axtarış"));
+        const hifzBtn = document.getElementById("hifz-btn");
+        if (hifzBtn) hifzBtn.setAttribute("aria-label", t("Hifz"));
+        const notesBtn = document.getElementById("notes-btn");
+        if (notesBtn) notesBtn.setAttribute("aria-label", t("Qeydlər və əlfəcinlər"));
+        if (emptyEl) emptyEl.textContent = t("Tapılmadı");
         paintTabs(); if (!snav.hidden && sIdx >= 0) paintNav(); paintJuz(); htabs.children[0].textContent = t("Surələr"); htabs.children[1].textContent = t("Cüzlər");
         for (const btn of rows.children) {
           if (btn.dataset.kind === "j") btn.querySelector("span").textContent = t("Cüz") + " " + btn.dataset.n;
@@ -1459,6 +1461,6 @@
     </script>
     <script>try{localStorage.setItem("qm.lang","ar");var p=JSON.parse(localStorage.getItem("qm.prefs")||"{}");localStorage.setItem("qm.prefs",JSON.stringify(p));}catch(e){}</script>
     <script src="./lib.js?v=43"></script>
-    <script src="./audio.js?v=11"></script>
+    <script src="./audio.js?v=11" defer></script>
   <style>#qtext{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:normal;border:0}#qtext p{margin:.35rem 0}#qtext h2{font-size:1rem}#qtext nav.seo-crawl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:center;margin:1.25rem 0 0;padding:.75rem 0 0;border-top:1px solid rgba(0,0,0,.08);font:600 .95rem/1.4 system-ui,sans-serif}#qtext nav.seo-crawl a{color:#0b6b4f;text-decoration:none}</style><noscript><style>html,body{height:auto!important;overflow:auto!important;display:block!important}#qtext{position:static;width:auto;height:auto;margin:0 auto;padding:1.25rem 1rem 3rem;overflow:visible;clip:auto;max-width:42rem;font:1.2rem/2 Amiri,'Noto Naskh Arabic',serif}</style></noscript><article id="qtext" lang="ar" dir="rtl"><p>وَنُفِخَ فِى ٱلصُّورِ فَصَعِقَ مَن فِى ٱلسَّمَـٰوَٰتِ وَمَن فِى ٱلْأَرْضِ إِلَّا مَن شَآءَ ٱللَّهُ ۖ ثُمَّ نُفِخَ فِيهِ أُخْرَىٰ فَإِذَا هُمْ قِيَامٌ يَنظُرُونَ ﴿68﴾</p><p>وَأَشْرَقَتِ ٱلْأَرْضُ بِنُورِ رَبِّهَا وَوُضِعَ ٱلْكِتَـٰبُ وَجِا۟ىٓءَ بِٱلنَّبِيِّـۧنَ وَٱلشُّهَدَآءِ وَقُضِىَ بَيْنَهُم بِٱلْحَقِّ وَهُمْ لَا يُظْلَمُونَ ﴿69﴾</p><p>وَوُفِّيَتْ كُلُّ نَفْسٍ مَّا عَمِلَتْ وَهُوَ أَعْلَمُ بِمَا يَفْعَلُونَ ﴿70﴾</p><p>وَسِيقَ ٱلَّذِينَ كَفَرُوٓا۟ إِلَىٰ جَهَنَّمَ زُمَرًا ۖ حَتَّىٰٓ إِذَا جَآءُوهَا فُتِحَتْ أَبْوَٰبُهَا وَقَالَ لَهُمْ خَزَنَتُهَآ أَلَمْ يَأْتِكُمْ رُسُلٌ مِّنكُمْ يَتْلُونَ عَلَيْكُمْ ءَايَـٰتِ رَبِّكُمْ وَيُنذِرُونَكُمْ لِقَآءَ يَوْمِكُمْ هَـٰذَا ۚ قَالُوا۟ بَلَىٰ وَلَـٰكِنْ حَقَّتْ كَلِمَةُ ٱلْعَذَابِ عَلَى ٱلْكَـٰفِرِينَ ﴿71﴾</p><p>قِيلَ ٱدْخُلُوٓا۟ أَبْوَٰبَ جَهَنَّمَ خَـٰلِدِينَ فِيهَا ۖ فَبِئْسَ مَثْوَى ٱلْمُتَكَبِّرِينَ ﴿72﴾</p><p>وَسِيقَ ٱلَّذِينَ ٱتَّقَوْا۟ رَبَّهُمْ إِلَى ٱلْجَنَّةِ زُمَرًا ۖ حَتَّىٰٓ إِذَا جَآءُوهَا وَفُتِحَتْ أَبْوَٰبُهَا وَقَالَ لَهُمْ خَزَنَتُهَا سَلَـٰمٌ عَلَيْكُمْ طِبْتُمْ فَٱدْخُلُوهَا خَـٰلِدِينَ ﴿73﴾</p><p>وَقَالُوا۟ ٱلْحَمْدُ لِلَّهِ ٱلَّذِى صَدَقَنَا وَعْدَهُۥ وَأَوْرَثَنَا ٱلْأَرْضَ نَتَبَوَّأُ مِنَ ٱلْجَنَّةِ حَيْثُ نَشَآءُ ۖ فَنِعْمَ أَجْرُ ٱلْعَـٰمِلِينَ ﴿74﴾</p><nav class="seo-crawl" aria-label="غريب القرآن"><a rel="prev" href="/gharib/page/465/">‹</a><a class="hub" href="/gharib/">غريب القرآن</a><a rel="next" href="/gharib/page/467/">›</a></nav></article><script>(function w(i){if(window.QM&&window.QM_PAGE&&window.QM_PAGE(466)){QM.openFull("wb",null,466);return}if(i<200)setTimeout(function(){w(i+1)},100)})(0)</script></body>
 </html>

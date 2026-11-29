@@ -27,7 +27,7 @@ for lg,c in L.items():
     url=f"{B}/{pre}page/{p}/";urls.append(url)
     t=E(c['t'].format(**f))+' | Mushafuk.online';d=E(c['d'].format(**f))
     alts=''.join(f'<link rel="alternate" hreflang="{l2}" href="{B}/{L[l2]["pre"]}page/{p}/">' for l2 in L)+f'<link rel="alternate" hreflang="x-default" href="{B}/page/{p}/">'
-    head=f'<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">{alts}<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{B}/icon.png"><script>window.__PAGE={p}</script>'
+    head=f'<title>{t}</title><meta name="description" content="{d}"><link rel="canonical" href="{url}">{alts}<meta property="og:title" content="{t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{url}"><meta property="og:image" content="{B}/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script>window.__PAGE={p}</script>'
     h=re.sub(r'<title>.*?</title>','',s,1,flags=re.S)
     h=re.sub(r'<meta name="description"[^>]*>','',h)
     h=re.sub(r'<link rel="canonical"[^>]*>','',h)
@@ -45,6 +45,8 @@ for lg,c in L.items():
     block=f'<style>{QSTYLE}</style><noscript><style>{NSSTYLE}</style></noscript><article id="qtext" lang="ar" dir="rtl">{txt}{nav}</article>'
     if '</body>' in h: h=h.replace('</body>', block+'</body>',1)
     else: h+=block
+    h1="سورة "+" / ".join(AR[x-1] for x in ss)
+    h=re.sub(r'<h1 id="sure">[^<]*</h1>', f'<h1 id="sure">{h1}</h1>', h, count=1)
     o=f"{pre}page/{p}";os.makedirs(o,exist_ok=True);open(o+'/index.html','w',encoding='utf8').write(h)
 for lg,c in L.items():
   us=[u for u in urls if u.startswith(f"{B}/{c['pre']}page/")]

@@ -212,7 +212,7 @@ if (document.currentScript) { const fl = document.createElement("link"); fl.rel 
   }
   function refreshUi() {
     renderHome();
-    if (!back.hidden && sheet.classList.contains("qm-set")) openSettings();
+    if (back && sheet && !back.hidden && sheet.classList.contains("qm-set")) openSettings();
     window.dispatchEvent(new CustomEvent("qm-ui"));
   }
 
