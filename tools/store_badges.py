@@ -1,9 +1,17 @@
 #!/usr/bin/env python3
-"""Homepage AppGallery + Google Play (coming soon) badge markup."""
+"""Homepage AppGallery + Google Play (coming soon) badges, plus Telegram bot button."""
 
 from __future__ import annotations
 
 AGC_URL = "https://appgallery.huawei.com/app/C119644671"
+TG_URL = "https://t.me/Mushafukbot"
+
+# Official Telegram paper-plane (no surrounding circle; button is already brand blue).
+TG_ICON = """\
+<svg class="tg-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+</svg>"""
+
 
 # Official store-badge colours: black badges, thin grey border, white wordmarks.
 # AppGallery uses the red rounded-square bag mark; Play uses the 4-colour triangle.
@@ -48,53 +56,77 @@ TEXT = {
         "title": "حمّل التطبيق",
         "agc": "حمّل من AppGallery",
         "play": "قريبًا على Google Play",
+        "telegram": "بوت تيليجرام",
     },
     "az": {
         "title": "Tətbiqi yüklə",
         "agc": "AppGallery-dən yüklə",
         "play": "Google Play-də tezliklə",
+        "telegram": "Telegram botumuz",
     },
     "en": {
         "title": "Get the app",
         "agc": "Download on AppGallery",
         "play": "Coming soon on Google Play",
+        "telegram": "Telegram bot",
     },
     "tr": {
         "title": "Uygulamayı indir",
         "agc": "AppGallery'den indir",
         "play": "Google Play'de yakında",
+        "telegram": "Telegram botumuz",
     },
     "ru": {
         "title": "Скачать приложение",
         "agc": "Скачать в AppGallery",
         "play": "Скоро в Google Play",
+        "telegram": "Telegram-бот",
     },
     "fr": {
         "title": "Télécharger l'application",
         "agc": "Télécharger sur AppGallery",
         "play": "Bientôt sur Google Play",
+        "telegram": "Bot Telegram",
     },
     "id": {
         "title": "Unduh aplikasinya",
         "agc": "Unduh di AppGallery",
         "play": "Segera hadir di Google Play",
+        "telegram": "Bot Telegram",
     },
     "ms": {
         "title": "Muat turun aplikasi",
         "agc": "Muat turun di AppGallery",
         "play": "Akan datang di Google Play",
+        "telegram": "Bot Telegram",
     },
     "bn": {
         "title": "অ্যাপটি ডাউনলোড করুন",
         "agc": "AppGallery থেকে ডাউনলোড করুন",
         "play": "শীঘ্রই Google Play-তে",
+        "telegram": "টেলিগ্রাম বট",
     },
     "ur": {
         "title": "ایپ ڈاؤن لوڈ کریں",
         "agc": "AppGallery سے ڈاؤن لوڈ کریں",
         "play": "Google Play پر جلد",
+        "telegram": "ٹیلیگرام بوٹ",
     },
 }
+
+
+def telegram_button(lang: str) -> str:
+    """Telegram-blue button linking to @Mushafukbot, placed after the store badges."""
+    t = TEXT[lang]
+    label = t["telegram"]
+    aria = f"{label}: @Mushafukbot"
+    return (
+        f'<a class="tg-bot" href="{TG_URL}" target="_blank" rel="noopener noreferrer" '
+        f'aria-label="{aria}">'
+        f"{TG_ICON}"
+        f'<span>{label}: <span class="tg-handle" dir="ltr">@Mushafukbot</span></span>'
+        f"</a>"
+    )
 
 
 def section(lang: str) -> str:
@@ -111,5 +143,6 @@ def section(lang: str) -> str:
         f'<p class="soon">{t["play"]}</p>'
         f"</div>"
         f"</div>"
+        f"{telegram_button(lang)}"
         f"</section>"
     )
