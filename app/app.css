@@ -1,0 +1,39 @@
+/* /app landing page — scoped to .ap-* ; base look comes from /home.css (body.h) */
+.h .ap{max-width:1100px;margin:0 auto;padding:0 14px}
+.h .ap-top{max-width:760px;margin:0 auto;padding:30px 4px 8px;text-align:center}
+.h .ap-icon{width:84px;height:84px;border-radius:20px;box-shadow:0 8px 22px #0f3d2a40,0 0 0 2px var(--gold);display:block;margin:0 auto 12px}
+.h .ap-top h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:0 0 6px;color:var(--g);line-height:1.2}
+.h .ap-top .ap-sub{margin:0 auto 20px;max-width:34em;color:#4a564e;line-height:1.7;font-size:1.05rem}
+.h .ap-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:22px 18px;padding-top:6px}
+.h .ap-badges .store-item{position:relative;gap:0}
+.h .ap-badges .store-svg{height:58px;width:auto}
+.h .ap-badges .store-agc,.h .ap-badges .store-badge{border-radius:10px}
+.h .ap-badges .store-play .store-badge{opacity:1}
+.h .ap-badges .store-play{cursor:not-allowed}
+.h .ap-soon{position:absolute;top:-11px;right:-10px;z-index:2;background:#f5c542;color:#3a2a00;font:800 .78rem/1 "Segoe UI",Tahoma,Arial,sans-serif;padding:6px 10px;border-radius:999px;box-shadow:0 3px 10px #0004;letter-spacing:.02em;white-space:nowrap;pointer-events:none}
+.h .ap-note{margin:16px auto 0;color:#5b665f;font-size:.9rem;line-height:1.6;max-width:36em}
+.h .ap-hw{display:none;margin:14px auto 0;max-width:32em;background:#fffdf8;border:1px solid #e3d3ac;border-radius:14px;padding:10px 14px;color:var(--g);font-weight:700;font-size:.95rem}
+.h .ap-hw.on{display:block}.h .ap-hw a{text-decoration:underline}
+.h .ap-sec{margin:34px auto 0;max-width:1100px}
+.h .ap-sec>h2{text-align:center;color:var(--g);font-size:1.45rem;margin:0 0 16px}
+.h .ap-shots{direction:ltr;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 16px 18px;margin:0 -14px;justify-content:safe center;scrollbar-width:thin;scrollbar-color:#c4a56e transparent}
+.h .ap-shots::-webkit-scrollbar{height:8px}.h .ap-shots::-webkit-scrollbar-thumb{background:#c4a56e;border-radius:8px}
+.h .ap-shot{flex:0 0 auto;width:min(58vw,188px);margin:0;scroll-snap-align:center;text-align:center}
+.h .ap-shot img{display:block;width:100%;height:auto;aspect-ratio:480/1039;border-radius:22px;border:5px solid #17211b;background:#fff;box-shadow:0 10px 26px #0f3d2a30}
+.h .ap-shot figcaption{margin-top:10px;font-size:.88rem;color:#4a564e;line-height:1.4;direction:ltr}
+html[dir="rtl"] .h .ap-shot figcaption{direction:rtl}
+.h .ap-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.h .ap-feat{background:linear-gradient(#fffdf8,#f7f0e1);border:1px solid #e3d3ac;border-radius:20px;padding:18px 16px;text-align:center;box-shadow:0 6px 18px #0f3d2a10}
+.h .ap-feat b{display:block;color:var(--g);font-size:1.05rem;margin-bottom:6px}
+.h .ap-feat span{color:#4a564e;font-size:.92rem;line-height:1.65}
+.h .ap-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
+.h .ap-links a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c4a56e;color:var(--g);padding:11px 20px;border-radius:28px;font-weight:700;box-shadow:0 3px 10px #0f3d2a14}
+.h .ap-links a.tg{background:#229ED9;border-color:#229ED9;color:#fff}
+.h .ap-links a:focus-visible,.h .ap-badges a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:900px){.h .ap-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+  .h .ap-top{padding-top:22px}.h .ap-icon{width:72px;height:72px;border-radius:17px}
+  .h .ap-badges{gap:20px 12px}.h .ap-badges .store-svg{height:50px}
+  .h .ap-feats{grid-template-columns:1fr}
+}
+.h .ap-badges{direction:ltr}.h .lbtn{white-space:nowrap}
