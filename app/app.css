@@ -37,3 +37,4 @@ html[dir="rtl"] .h .ap-shot figcaption{direction:rtl}
   .h .ap-feats{grid-template-columns:1fr}
 }
 .h .ap-badges{direction:ltr}.h .lbtn{white-space:nowrap}
+.h .ap-icon{border-radius:0;box-shadow:none;filter:drop-shadow(0 8px 14px #0f3d2a55)}
